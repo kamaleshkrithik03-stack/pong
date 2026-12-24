@@ -14,3 +14,4 @@ button_locked = (65, 72, 70)
 button_hover_over = (46, 175, 98)
 button_menu = (33, 78, 120)
 gold_accent = (255, 190, 11)
+win_score = 10
