@@ -153,4 +153,6 @@ while running:
                     active_level_now = 1
                     reset_level_1()
                     scene = "level_1"
-                
+                elif level_2_unlocked and level_2_button.collidepoint(event.pos):
+                    from level2 import run_level_2
+                    
