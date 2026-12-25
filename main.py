@@ -109,3 +109,12 @@ def update_level_1():
         scene = "level_1_won"
     elif score_right >= win_score:
         reset_level_1()
+def draw_level_1():
+    draw_the_table()
+    pygame.draw.rect(screen, config.red_the_rubber_of_paddle, player_s_paddle, border_radius=5)
+    pygame.draw.rect(screen, config.blue_paddle, ai_s_paddle, border_radius=5)
+    pygame.draw.ellipse(screen, config.gold_accent, ball)
+
+    if show_debug:
+        pygame.draw.rect(screen, config.white, player_s_paddle, 1)
+        
