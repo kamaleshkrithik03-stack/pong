@@ -77,3 +77,35 @@ def draw_menu():
         draw_button(level_2_button, "Level 2 (unlocked)", config.button_unlocked_colour, True)
     else:
         draw_button(level_2_button, "Level 2 (locked)", config.button_locked, False)
+def update_level_1():
+    global score_left, score_right, ball_velocity_x, ball_velocity_y, level_2_unlocked, scene
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_w] or keys[pygame.K_UP]:
+        player_s_paddle.y -= 7
+    if keys[pygame.K_s] or keys[pygame.K_DOWN]:
+        player_s_paddle.y += 7
+    player_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
+    if ai_s_paddle.centery < ball.centery - 8:
+        ai_s_paddle.y += int(ai_speed)
+    elif ai_s_paddle.centery > ball.centery + 8:
+        ai_s_paddle.y -= int(ai_speed)
+    ai_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
+    ball.x += int(ball_velocity_x)
+    ball.y += int(ball_velocity_y)
+    if ball.top <= 16 or ball.bottom >= config.height - 16:
+        ball_velocity_y *= -1
+    if ball.colliderect(player_s_paddle) and ball_velocity_x < 0:
+        ball_velocity_x = -ball_velocity_x * 1.0
+    if ball.colliderect(ai_s_paddle) and ball_velocity_x > 0:
+        ball_velocity_x = -ball_velocity_x * 1.0
+    if ball.left <= 12:
+        score_right += 1
+        reset_ball(1)
+    elif ball.right >= config.width - 12:
+        score_left += 1
+        reset_ball(-1)
+    if score_left >= win_score:
+        level_2_unlocked = True
+        scene = "level_1_won"
+    elif score_right >= win_score:
+        reset_level_1()
