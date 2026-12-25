@@ -5,6 +5,10 @@ import config
 pygame.init()
 pygame.font.init()
 screen = pygame.display.set_mode((config.width, config.height))
+menu_bg = None
+background_path = os.path.join("assets", "menu_bg.png")
+if os.path.exists(background_path):
+    menu_bg = pygame.transform.scale(pygame.image.load(background_path).convert(), (config.width, config.height))
 pygame.display.set_caption("pong in table tennis style")
 clock = pygame.time.Clock()
 font_path = os.path.join("fonts", "Orbitron.ttf")
@@ -60,3 +64,16 @@ def draw_the_table():
     pygame.draw.rect(screen, config.white, (12, config.height // 2), (config.width - 12, config.height // 2), 2)
     for y in range(16, config.height - 16, 24):
         pygame.draw.rect(screen, config.white, (config.width // 2 - 3, y, 6, 14))
+def draw_menu():
+    if menu_bg is not None:
+        screen.blit(menu_bg, (0, 0))
+    else:
+        draw_the_table()
+    title = hud_font.render("Level 1 - Table Tennis Pong", True, config.white)
+    screen.blit(title, (config.width // 2 - title.get_width() // 2, 130))
+
+    draw_button(level_1_button, "Level 1 (unlocked)", config.button_unlocked_colour, True)
+    if level_2_unlocked:
+        draw_button(level_2_button, "Level 2 (unlocked)", config.button_unlocked_colour, True)
+    else:
+        draw_button(level_2_button, "Level 2 (locked)", config.button_locked, False)
