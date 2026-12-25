@@ -114,7 +114,43 @@ def draw_level_1():
     pygame.draw.rect(screen, config.red_the_rubber_of_paddle, player_s_paddle, border_radius=5)
     pygame.draw.rect(screen, config.blue_paddle, ai_s_paddle, border_radius=5)
     pygame.draw.ellipse(screen, config.gold_accent, ball)
-
     if show_debug:
         pygame.draw.rect(screen, config.white, player_s_paddle, 1)
-        
+        pygame.draw.rect(screen, config.white, ai_s_paddle, 1)
+        pygame.draw.rect(screen, config.white, ball, 1)
+    player_text = hud_font.render(f"your score: {score_left}", True, config.white)
+    ai_text = hud_font.render(f"AI's score: {score_right}", True, config.white)
+    hint_text = normal_font.render("esc for menu and f1 for hitboxes", True, config.white)
+    screen.blit(player_text, (config.width // 4 - player_text.get_width() // 2, 32))
+    screen.blit(ai_text, ((config.width * 3) // 4 - ai_text.get_width() // 2, 32))
+    screen.blit(hint_text, (config.paddle_border, config.height - hint_text.get_height() - 16))
+def draw_level_1_won():
+    draw_level_1()
+    overlay = pygame.Surface((config.width, config.height), pygame.SRCALPHA)
+    overlay.fill((0, 0, 0, 165))
+    screen.blit(overlay, (0, 0))
+    banner = hud_font.render("Level 1 Completed, now I make sure that doesnt happen in level2!", True, config.white)
+    sub = hud_font.render("level 2 is unlocked go back to menu and go to level 2", True, config.white)
+    screen.blit(banner, (config.width // 2 - banner.get_width() // 2, 195))
+    screen.blit(sub, (config.width // 2 - sub.get_width() // 2, 260))
+    draw_button(return_to_menu_button, "back to menu button", config.button_menu, True)
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_F1:
+                show_debug = not show_debug
+            elif event.key == pygame.K_ESCAPE:
+                if scene == "menu":
+                    running = False
+                else:
+                    scene = "menu"
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if scene == "menu":
+                if level_1_button.collidepoint(event.pos):
+                    active_level_now = 1
+                    reset_level_1()
+                    scene = "level_1"
+                
