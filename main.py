@@ -61,7 +61,7 @@ def draw_the_table():
     screen.fill(config.green_table)
     pygame.draw.rect(screen, config.wood_colour, (0, 0, config.width, config.height), 12)
     pygame.draw.rect(screen, config.white, (12, 12, config.width - 24, config.height - 24), 3)
-    pygame.draw.rect(screen, config.white, (12, config.height // 2), (config.width - 12, config.height // 2), 2)
+    pygame.draw.line(screen, config.white, (12, config.height // 2), (config.width - 12, config.height // 2), 2)
     for y in range(16, config.height - 16, 24):
         pygame.draw.rect(screen, config.white, (config.width // 2 - 3, y, 6, 14))
 def draw_menu():
