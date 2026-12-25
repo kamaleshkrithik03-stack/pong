@@ -155,4 +155,23 @@ while running:
                     scene = "level_1"
                 elif level_2_unlocked and level_2_button.collidepoint(event.pos):
                     from level2 import run_level_2
-                    
+
+                    active_level_now = 2
+                    results = run_level_2(screen, clock, hud_font, normal_font, show_debug)
+                    if results == "quit":
+                        running = False
+                    scene = "menu"
+                elif scene == "level_1_won":
+                    if return_to_menu_button.collidepoint(event.pos):
+                        scene = "menu"
+    if scene == "menu":
+        draw_menu()
+    elif scene == "level_1":
+        update_level_1()
+        draw_level_1()
+    elif scene == "level_1_won":
+        draw_level_1_won()
+    pygame.display.flip()
+    clock.tick(60)
+pygame.quit()
+sys.exit()
