@@ -35,11 +35,28 @@ ai_speed = 5.0
 win_score = config.win_score
 
 def reset_level_1():
-    global score_left, score_right, ball_velocity_x, ball_velocity_y
+    global score_left, score_right
     score_right = 0
     score_left = 0
-    player_s_paddle.y = config.height // 2 
-    ai_s_paddle.y = config.height // 2
+    player_s_paddle.centery = config.height // 2 
+    ai_s_paddle.centery = config.height // 2
+    reset_ball(1)
+def reset_ball(direction):
+    global ball_velocity_x, ball_velocity_y
     ball.center = (config.width // 2, config.height // 2)
-    ball_velocity_x = 5.0
+    ball_velocity_x = 5.0 * direction
     ball_velocity_y = 3.0
+def draw_button(rect, label, color, enabled=True):
+    hovered = enabled and rect.collidepoint(pygame.mouse.get_pos())
+    fill = config.button_hover_over if hovered else color
+    pygame.draw.rect(screen, fill, rect, border_radius=10)#godot taught me to use border radius heh
+    pygame.draw.rect(screen, config.white, rect, 3, border_radius=10)
+    text = button_font.render(label, True, config.white)
+    screen.blit(text, (rect.centerx - text.get_width() // 2, rect.centery - text.get_height() // 2))
+def draw_the_table():
+    screen.fill(config.green_table)
+    pygame.draw.rect(screen, config.wood_colour, (0, 0, config.width, config.height), 12)
+    pygame.draw.rect(screen, config.white, (12, 12, config.width - 24, config.height - 24), 3)
+    pygame.draw.rect(screen, config.white, (12, config.height // 2), (config.width - 12, config.height // 2), 2)
+    for y in range(16, config.height - 16, 24):
+        pygame.draw.rect(screen, config.white, (config.width // 2 - 3, y, 6, 14))
