@@ -22,20 +22,22 @@ scene = "menu"
 level_2_unlocked = False
 active_level_now = 1
 show_debug = False
+level_1_mode = "bot"
 
 level_1_button = pygame.Rect(config.width // 2 - 170, 220, 340, 72)
 level_2_button = pygame.Rect(config.width // 2 - 170, 320, 340, 72)
 return_to_menu_button = pygame.Rect(config.width // 2 - 130, 360, 280, 64)
-
+bot_mode_button = pygame.Rect(config.width // 2 - 170, 230, 340, 72)
+offline_mode_button = pygame.Rect(config.width // 2 - 170, 325, 340, 72)
 player_s_paddle = pygame.Rect(config.paddle_border, config.height // 2 - config.paddle_height // 2, config.paddle_width, config.paddle_height)
-ai_s_paddle = pygame.Rect(config.width - config.paddle_border - config.paddle_width, config.height // 2 - config.paddle_height // 2, config.paddle_width, config.paddle_height)
+bot_s_paddle = pygame.Rect(config.width - config.paddle_border - config.paddle_width, config.height // 2 - config.paddle_height // 2, config.paddle_width, config.paddle_height)
 ball = pygame.Rect(config.width // 2 - config.ball_diameter // 2, config.height // 2 - config.ball_diameter // 2, config.ball_diameter, config.ball_diameter)
 
 score_left = 0
 score_right = 0
 ball_velocity_x = 5.0
 ball_velocity_y = 3.0 #remember we have to float the velocity kids
-ai_speed = 5.0
+
 win_score = config.win_score
 
 def reset_level_1():
@@ -43,7 +45,7 @@ def reset_level_1():
     score_right = 0
     score_left = 0
     player_s_paddle.centery = config.height // 2 
-    ai_s_paddle.centery = config.height // 2
+    bot_s_paddle.centery = config.height // 2
     reset_ball(1)
 def reset_ball(direction):
     global ball_velocity_x, ball_velocity_y
@@ -77,6 +79,12 @@ def draw_menu():
         draw_button(level_2_button, "Level 2 (unlocked)", config.button_unlocked_colour, True)
     else:
         draw_button(level_2_button, "Level 2 (locked)", config.button_locked, False)
+def draw_level_1_modes():
+    if menu_bg is not None:
+        screen.blit(menu_bg, (0, 0))
+    else:
+        draw_the_table()
+    
 def update_level_1():
     global score_left, score_right, ball_velocity_x, ball_velocity_y, level_2_unlocked, scene
     keys = pygame.key.get_pressed()
@@ -85,18 +93,18 @@ def update_level_1():
     if keys[pygame.K_s] or keys[pygame.K_DOWN]:
         player_s_paddle.y += 7
     player_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
-    if ai_s_paddle.centery < ball.centery - 8:
-        ai_s_paddle.y += int(ai_speed)
-    elif ai_s_paddle.centery > ball.centery + 8:
-        ai_s_paddle.y -= int(ai_speed)
-    ai_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
+    if bot_s_paddle.centery < ball.centery - 8:
+        bot_s_paddle.y += 4
+    elif bot_s_paddle.centery > ball.centery + 8:
+        bot_s_paddle.y -= 4
+    bot_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
     ball.x += int(ball_velocity_x)
     ball.y += int(ball_velocity_y)
     if ball.top <= 16 or ball.bottom >= config.height - 16:
         ball_velocity_y *= -1
     if ball.colliderect(player_s_paddle) and ball_velocity_x < 0:
         ball_velocity_x = -ball_velocity_x * 1.0
-    if ball.colliderect(ai_s_paddle) and ball_velocity_x > 0:
+    if ball.colliderect(bot_s_paddle) and ball_velocity_x > 0:
         ball_velocity_x = -ball_velocity_x * 1.0
     if ball.left <= 12:
         score_right += 1
@@ -112,17 +120,17 @@ def update_level_1():
 def draw_level_1():
     draw_the_table()
     pygame.draw.rect(screen, config.red_the_rubber_of_paddle, player_s_paddle, border_radius=5)
-    pygame.draw.rect(screen, config.blue_paddle, ai_s_paddle, border_radius=5)
+    pygame.draw.rect(screen, config.blue_paddle, bot_s_paddle, border_radius=5)
     pygame.draw.ellipse(screen, config.gold_accent, ball)
     if show_debug:
         pygame.draw.rect(screen, config.white, player_s_paddle, 1)
-        pygame.draw.rect(screen, config.white, ai_s_paddle, 1)
+        pygame.draw.rect(screen, config.white, bot_s_paddle, 1)
         pygame.draw.rect(screen, config.white, ball, 1)
     player_text = hud_font.render(f"your score: {score_left}", True, config.white)
-    ai_text = hud_font.render(f"AI's score: {score_right}", True, config.white)
+    bot_text = hud_font.render(f"Bot's score: {score_right}", True, config.white)
     hint_text = normal_font.render("esc for menu and f1 for hitboxes", True, config.white)
     screen.blit(player_text, (config.width // 4 - player_text.get_width() // 2, 32))
-    screen.blit(ai_text, ((config.width * 3) // 4 - ai_text.get_width() // 2, 32))
+    screen.blit(bot_text, ((config.width * 3) // 4 - bot_text.get_width() // 2, 32))
     screen.blit(hint_text, (config.paddle_border, config.height - hint_text.get_height() - 16))
 def draw_level_1_won():
     draw_level_1()
