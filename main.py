@@ -28,6 +28,8 @@ level_1_mode = "bot"
 level_1_button = pygame.Rect(config.width // 2 - 170, 220, 340, 72)
 level_2_button = pygame.Rect(config.width // 2 - 170, 320, 340, 72)
 return_to_menu_button = pygame.Rect(config.width // 2 - 130, 360, 280, 64)
+bot_frames_counter = 0
+retry_level_1_button = pygame.Rect(config.width // 2 - 130, 285, 280, 60)
 bot_mode_button = pygame.Rect(config.width // 2 - 170, 230, 340, 72)
 offline_mode_button = pygame.Rect(config.width // 2 - 170, 325, 340, 72)
 player_s_paddle = pygame.Rect(config.paddle_border, config.height // 2 - config.paddle_height // 2, config.paddle_width, config.paddle_height)
@@ -48,9 +50,10 @@ def reset_ball(direction):
 
 
 def reset_level_1():
-    global score_left, score_right
+    global score_left, score_right, bot_frames_counter
     score_right = 0
     score_left = 0
+    bot_frames_counter = 0
     player_s_paddle.centery = config.height // 2 
     bot_s_paddle.centery = config.height // 2
     reset_ball(1)
@@ -119,10 +122,12 @@ def update_level_1():
         if keys[pygame.K_DOWN]:
             bot_s_paddle.y += 7
     elif ball_velocity_x > 0:
-        if bot_s_paddle.centery < ball.centery - 18:
-            bot_s_paddle.y += 3
-        elif bot_s_paddle.centery > ball.centery + 18:
-            bot_s_paddle.y -= 3
+        bot_frames_counter += 1
+        if bot_frames_counter % 3 != 0:
+            if bot_s_paddle.centery < ball.centery - 30:
+                bot_s_paddle.y += 2
+            elif bot_s_paddle.centery > ball.centery + 30:
+                bot_s_paddle.y -= 2
 
     bot_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
     ball.x += int(ball_velocity_x)
@@ -140,7 +145,7 @@ def update_level_1():
         score_left += 1
         reset_ball(-1)
     elif score_right >= win_score:
-        reset_level_1()
+        scene = "level_1_lost"
     elif score_left >= win_score:
         if level_1_mode == "bot":
             level_2_unlocked = True
@@ -161,6 +166,18 @@ def draw_level_1():
     screen.blit(player_text, (config.width // 4 - player_text.get_width() // 2, 32))
     screen.blit(bot_text, ((config.width * 3) // 4 - bot_text.get_width() // 2, 32))
     screen.blit(hint_text, (config.paddle_border, config.height - hint_text.get_height() - 16))
+def draw_level_1_lost():
+    draw_level_1()
+    overlay = pygame.Surface((config.width, config.height), pygame.SRCALPHA)
+    overlay.fill((0, 0, 0, 200))
+    screen.blit(overlay, (0, 0))
+    loser_title = "heheh you lost za bot impossibleto beat" if level_1_mode == "bot" else "hehehe ur frenemy wonn"
+    banner = hud_font.render(loser_title, True, config.white)
+    sub = normal_font.render(f"finalscore-Left: {score_left}, right: {score_right}", True, config.white)
+    screen.blit(banner, (config.width // 2 - banner.get_width() // 2, 185))
+    screen.blit(sub, (config.width // 2 - sub.get_width()))
+    draw_button(retry_level_1_button, "try again gng", config.button_unlocked_colour, True)
+    draw_button(return_to_menu_button, "back to za menu", config.button_menu, True)
 def draw_level_1_won():
     draw_level_1()
     overlay = pygame.Surface((config.width, config.height), pygame.SRCALPHA)
