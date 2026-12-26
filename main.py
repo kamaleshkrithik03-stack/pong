@@ -2,6 +2,7 @@ import pygame
 import sys
 import os
 import config
+import random #heheh finally i can use my fav 
 pygame.init()
 pygame.font.init()
 screen = pygame.display.set_mode((config.width, config.height))
@@ -11,7 +12,7 @@ if os.path.exists(background_path):
     menu_bg = pygame.transform.scale(pygame.image.load(background_path).convert(), (config.width, config.height))
 pygame.display.set_caption("pong in table tennis style")
 clock = pygame.time.Clock()
-font_path = os.p")
+font_path = os.path.join("fonts", "Arial")
 if os.path.exists(font_path):
     hud_font = pygame.font.Font(font_path, 22)
 else:
@@ -39,6 +40,12 @@ ball_velocity_x = 5.0
 ball_velocity_y = 3.0 #remember we have to float the velocity kids
 
 win_score = config.win_score
+def reset_ball(direction):
+    global ball_velocity_x, ball_velocity_y
+    ball.center = (config.width // 2, config.height // 2)
+    ball_velocity_x = 5.0 * direction
+    ball_velocity_y = random.choice([-3.5, -2.5, 2.5, 3.5])
+
 
 def reset_level_1():
     global score_left, score_right
@@ -132,11 +139,12 @@ def update_level_1():
     elif ball.right >= config.width - 12:
         score_left += 1
         reset_ball(-1)
-    if score_left >= win_score:
-        level_2_unlocked = True
-        scene = "level_1_won"
     elif score_right >= win_score:
         reset_level_1()
+    elif score_left >= win_score:
+        if level_1_mode == "bot":
+            level_2_unlocked = True
+        scene = "level_1_won"
 def draw_level_1():
     draw_the_table()
     pygame.draw.rect(screen, config.red_the_rubber_of_paddle, player_s_paddle, border_radius=5)
