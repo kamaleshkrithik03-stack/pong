@@ -11,7 +11,7 @@ if os.path.exists(background_path):
     menu_bg = pygame.transform.scale(pygame.image.load(background_path).convert(), (config.width, config.height))
 pygame.display.set_caption("pong in table tennis style")
 clock = pygame.time.Clock()
-font_path = os.path.join("fonts", "Orbitron.ttf")
+font_path = os.p")
 if os.path.exists(font_path):
     hud_font = pygame.font.Font(font_path, 22)
 else:
@@ -192,7 +192,7 @@ while running:
                     if results == "quit":
                         running = False
                     scene = "menu"
-                elif scene == "level_1_modes":
+            elif scene == "level_1_modes":
                     if bot_mode_button.collidepoint(event.pos):
                         level_1_mode = "bot"
                         reset_level_1()
@@ -201,13 +201,13 @@ while running:
                         level_1_mode = "offline"
                         reset_level_1()
                         scene = "level_1"
-                elif scene == "level_1_won":
+            elif scene == "level_1_won":
                     if return_to_menu_button.collidepoint(event.pos):
                         scene = "menu"
     if scene == "menu":
         draw_menu()
     elif scene == "level_1_modes":
-        draw_level_1_modes
+        draw_level_1_modes()
     elif scene == "level_1":
         update_level_1()
         draw_level_1()
