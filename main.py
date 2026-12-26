@@ -106,7 +106,16 @@ def update_level_1():
         if keys[pygame.K_DOWN]:
             bot_s_paddle.y += 7
     player_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
-    
+    if level_1_mode == "offline":
+        if keys[pygame.K_UP]:
+            bot_s_paddle.y -= 7
+        if keys[pygame.K_DOWN]:
+            bot_s_paddle.y += 7
+    elif ball_velocity_x > 0:
+        if bot_s_paddle.centery < ball.centery - 18:
+            bot_s_paddle.y += 3
+        elif bot_s_paddle.centery > ball.centery + 18:
+            bot_s_paddle.y -= 3
     bot_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
     ball.x += int(ball_velocity_x)
     ball.y += int(ball_velocity_y)
