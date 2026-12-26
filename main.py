@@ -3,6 +3,7 @@ import sys
 import os
 import config
 import random #heheh finally i can use my fav 
+import math
 pygame.init()
 pygame.font.init()
 screen = pygame.display.set_mode((config.width, config.height))
@@ -57,6 +58,7 @@ def reset_level_1():
     player_s_paddle.centery = config.height // 2 
     bot_s_paddle.centery = config.height // 2
     reset_ball(1)
+
 
 def draw_button(rect, label, color, enabled=True):
     hovered = enabled and rect.collidepoint(pygame.mouse.get_pos())
