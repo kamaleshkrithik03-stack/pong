@@ -84,19 +84,29 @@ def draw_level_1_modes():
         screen.blit(menu_bg, (0, 0))
     else:
         draw_the_table()
-    
+    overlay = pygame.Surface((config.width, config.height), pygame.SRCALPHA)
+    overlay.fill((0, 0, 0, 145))
+    screen.blit(overlay, (0, 0))
+    heading = hud_font.render("Level 1 - choose ur mode", True, config.white)
+    screen.blit(heading, (config.width // 2 - heading.get_width() // 2, 145))
+    draw_button(bot_mode_button, "play with bot", config.button_unlocked_colour, True)
+    draw_button(offline_mode_button, "play with afriend on diff keys", config.button_unlocked_colour, True)
+
+
 def update_level_1():
     global score_left, score_right, ball_velocity_x, ball_velocity_y, level_2_unlocked, scene
     keys = pygame.key.get_pressed()
-    if keys[pygame.K_w] or keys[pygame.K_UP]:
+    if keys[pygame.K_w]:
         player_s_paddle.y -= 7
-    if keys[pygame.K_s] or keys[pygame.K_DOWN]:
+    if keys[pygame.K_s]:
         player_s_paddle.y += 7
+    if level_1_mode == "bot":
+        if keys[pygame.K_UP]:
+            bot_s_paddle.y -= 7
+        if keys[pygame.K_DOWN]:
+            bot_s_paddle.y += 7
     player_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
-    if bot_s_paddle.centery < ball.centery - 8:
-        bot_s_paddle.y += 4
-    elif bot_s_paddle.centery > ball.centery + 8:
-        bot_s_paddle.y -= 4
+    
     bot_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
     ball.x += int(ball_velocity_x)
     ball.y += int(ball_velocity_y)
