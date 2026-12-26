@@ -102,9 +102,9 @@ def update_level_1():
         player_s_paddle.y += 7
     if level_1_mode == "bot":
         if keys[pygame.K_UP]:
-            bot_s_paddle.y -= 7
+            player_s_paddle.y -= 7
         if keys[pygame.K_DOWN]:
-            bot_s_paddle.y += 7
+            player_s_paddle.y += 7
     player_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
     if level_1_mode == "offline":
         if keys[pygame.K_UP]:
@@ -116,6 +116,7 @@ def update_level_1():
             bot_s_paddle.y += 3
         elif bot_s_paddle.centery > ball.centery + 18:
             bot_s_paddle.y -= 3
+
     bot_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
     ball.x += int(ball_velocity_x)
     ball.y += int(ball_velocity_y)
@@ -145,8 +146,9 @@ def draw_level_1():
         pygame.draw.rect(screen, config.white, player_s_paddle, 1)
         pygame.draw.rect(screen, config.white, bot_s_paddle, 1)
         pygame.draw.rect(screen, config.white, ball, 1)
+    right_label = f"bot: {score_right}" if level_1_mode == "bot" else f"P2s score: {score_right}"
     player_text = hud_font.render(f"your score: {score_left}", True, config.white)
-    bot_text = hud_font.render(f"Bot's score: {score_right}", True, config.white)
+    bot_text = hud_font.render(right_label, True, config.white)
     hint_text = normal_font.render("esc for menu and f1 for hitboxes", True, config.white)
     screen.blit(player_text, (config.width // 4 - player_text.get_width() // 2, 32))
     screen.blit(bot_text, ((config.width * 3) // 4 - bot_text.get_width() // 2, 32))
@@ -172,6 +174,8 @@ while running:
             elif event.key == pygame.K_ESCAPE:
                 if scene == "menu":
                     running = False
+                elif scene == "level_1_modes":
+                    scene = "menu"
                 else:
                     scene = "menu"
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
@@ -179,7 +183,7 @@ while running:
                 if level_1_button.collidepoint(event.pos):
                     active_level_now = 1
                     reset_level_1()
-                    scene = "level_1"
+                    scene = "level_1_modes"
                 elif level_2_unlocked and level_2_button.collidepoint(event.pos):
                     from level2 import run_level_2
 
@@ -188,11 +192,22 @@ while running:
                     if results == "quit":
                         running = False
                     scene = "menu"
+                elif scene == "level_1_modes":
+                    if bot_mode_button.collidepoint(event.pos):
+                        level_1_mode = "bot"
+                        reset_level_1()
+                        scene = "level_1"# not me getting too distracted watching harry potter series
+                    elif offline_mode_button.collidepoint(event.pos):
+                        level_1_mode = "offline"
+                        reset_level_1()
+                        scene = "level_1"
                 elif scene == "level_1_won":
                     if return_to_menu_button.collidepoint(event.pos):
                         scene = "menu"
     if scene == "menu":
         draw_menu()
+    elif scene == "level_1_modes":
+        draw_level_1_modes
     elif scene == "level_1":
         update_level_1()
         draw_level_1()
