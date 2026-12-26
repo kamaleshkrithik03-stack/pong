@@ -217,6 +217,12 @@ while running:
                     if results == "quit":
                         running = False
                     scene = "menu"
+            elif scene == "level_1_lost":
+                if retry_level_1_button.collidepoint(event.pos):
+                    reset_level_1()
+                    scene = "level_1"
+                elif return_to_menu_button.collidepoint(event.pos):
+                    scene = "menu"
             elif scene == "level_1_modes":
                     if bot_mode_button.collidepoint(event.pos):
                         level_1_mode = "bot"
@@ -238,6 +244,8 @@ while running:
         draw_level_1()
     elif scene == "level_1_won":
         draw_level_1_won()
+    elif scene == "level_1_lost":
+        draw_level_1_lost()
     pygame.display.flip()
     clock.tick(60)
 pygame.quit()
