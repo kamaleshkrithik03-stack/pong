@@ -57,11 +57,7 @@ def reset_level_1():
     player_s_paddle.centery = config.height // 2 
     bot_s_paddle.centery = config.height // 2
     reset_ball(1)
-def reset_ball(direction):
-    global ball_velocity_x, ball_velocity_y
-    ball.center = (config.width // 2, config.height // 2)
-    ball_velocity_x = 5.0 * direction
-    ball_velocity_y = 3.0
+
 def draw_button(rect, label, color, enabled=True):
     hovered = enabled and rect.collidepoint(pygame.mouse.get_pos())
     fill = config.button_hover_over if hovered else color
@@ -104,7 +100,7 @@ def draw_level_1_modes():
 
 
 def update_level_1():
-    global score_left, score_right, ball_velocity_x, ball_velocity_y, level_2_unlocked, scene
+    global score_left, score_right, ball_velocity_x, ball_velocity_y, level_2_unlocked, scene, bot_frames_counter
     keys = pygame.key.get_pressed()
     if keys[pygame.K_w]:
         player_s_paddle.y -= 7
@@ -175,7 +171,7 @@ def draw_level_1_lost():
     banner = hud_font.render(loser_title, True, config.white)
     sub = normal_font.render(f"finalscore-Left: {score_left}, right: {score_right}", True, config.white)
     screen.blit(banner, (config.width // 2 - banner.get_width() // 2, 185))
-    screen.blit(sub, (config.width // 2 - sub.get_width()))
+    screen.blit(sub, (config.width // 2 - sub.get_width() // 2, 235))
     draw_button(retry_level_1_button, "try again gng", config.button_unlocked_colour, True)
     draw_button(return_to_menu_button, "back to za menu", config.button_menu, True)
 def draw_level_1_won():
