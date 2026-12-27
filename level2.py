@@ -38,5 +38,20 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
     button_font = pygame.font.SysFont("arial", 18, bold=True)
     paddle_width = max(12, config.paddle_width)
     paddle_height = max(72, int(court_rectangle.height))
+    ball_diameter = max(14, config.ball_diameter)
+    border_inset = 18
 
-
+    player_paddle = pygame.Rect(court_rectangle.left + border_inset, court_rectangle.centery - paddle_height // 2, paddle_width, paddle_height)
+    bot_paddle = pygame.Rect(court_rectangle.right - border_inset - paddle_width, court_rectangle.centery - paddle_height // 2, paddle_width, paddle_height)
+    ball = pygame.Rect(court_rectangle.centerx - ball_diameter // 2, court_rectangle.centery - ball_diameter // 2, ball_diameter, ball_diameter)
+    score_left = 0
+    score_right = 0
+    win_score = getattr(config, "win_score", 5)
+    ball_vx = 6.5
+    ball_vy = 3.5 #as i said FL:OAT UR VELOCITEIS FOR THIS REAASON
+    bot_speed = 5.2 #it takes me so long to plan what variables i need tho that problem is not on level2 as i have done it in main.py
+    bot_frame = 0
+    state = "playing"
+    pause_button = pygame.Rect(court_rectangle.centerx - 65, deck_rectangle.top + 10, 130, 40) #i was thinking of a retry button byt that would be cheatiing
+    menu_button = pygame.Rect(sw // 2 - 155, sh // 2 + 65, 310, 58)
+    
