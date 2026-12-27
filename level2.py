@@ -54,4 +54,26 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
     state = "playing"
     pause_button = pygame.Rect(court_rectangle.centerx - 65, deck_rectangle.top + 10, 130, 40) #i was thinking of a retry button byt that would be cheatiing
     menu_button = pygame.Rect(sw // 2 - 155, sh // 2 + 65, 310, 58)
-    
+    resumeza_pause_button = pygame.Rect(sw // 2 - 155, sh // 2 - 5, 310, 58)#i give weird names to my variables so NO JUDGING
+    def _reset_ball(direction):
+        nonlocal ball_vx, ball_vy
+        ball.center = court_rectangle.center
+        speed = 10.0 #heheheh lete em sudffer
+        ball_vx = speed * direction
+        ball_vy = random.choice([-4.2, -3.2, 3.2, 4.2])
+    def draw_buttons(rectangle, label, color):
+        hovered = rectangle.collidepoint(pygame.mouse.get_pos())
+        fill = getattr(config, "button_hover_over", (95, 165, 255)) if hovered else color
+        pygame.draw.rect(screen, fill, rectangle, border_radius=10)
+        pygame.draw.rect(screen, config.white, rectangle, 3, border_radius=10)
+        text = button_font.render(label, True, config.white)
+        screen.blit(text, (rectangle.centerx - text.get_width() // 2, rectangle.centery - text.get_height() // 2))
+    _reset_ball(random.choice([-1, 1]))
+
+    result = "menu"
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                
+
