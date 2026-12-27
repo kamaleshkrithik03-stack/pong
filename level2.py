@@ -32,4 +32,11 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
     screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
     sw, sh = screen.get_size()
     cabinet_rectangle, marquee_rectangle, court_rectangle, deck_rectangle = _build_the_cabinet_ofmachine
-    
+    title_font = pygame.font.SysFont("Arial", max(26, sh // 28), bold=True) #consolas looks weirdd to me so is orbitron ill stick to arial
+    score_font = pygame.font.SysFont("arial", max(20, sh // 36), bold=True)
+    small_font = pygame.font.SysFont("arial", 16)
+    button_font = pygame.font.SysFont("arial", 18, bold=True)
+    paddle_width = max(12, config.paddle_width)
+    paddle_height = max(72, int(court_rectangle.height))
+
+
