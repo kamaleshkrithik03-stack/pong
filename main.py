@@ -2,8 +2,7 @@ import pygame
 import sys
 import os
 import config
-import random #heheh finally i can use my fav 
-import math
+import random #heheh finally i can use my fav for non other tahn the randomizing where ball spaws each time
 pygame.init()
 pygame.font.init()
 screen = pygame.display.set_mode((config.width, config.height))
@@ -122,10 +121,10 @@ def update_level_1():
     elif ball_velocity_x > 0:
         bot_frames_counter += 1
         if bot_frames_counter % 3 != 0:
-            if bot_s_paddle.centery < ball.centery - 30:
-                bot_s_paddle.y += 2
-            elif bot_s_paddle.centery > ball.centery + 30:
-                bot_s_paddle.y -= 2
+            if bot_s_paddle.centery < ball.centery - 18:
+                bot_s_paddle.y += 3.5
+            elif bot_s_paddle.centery > ball.centery + 18:
+                bot_s_paddle.y -= 3.5
 
     bot_s_paddle.clamp_ip(pygame.Rect(12, 16, config.width - 24, config.height - 32))
     ball.x += int(ball_velocity_x)
