@@ -75,5 +75,31 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                result  = "quit"
+                running = False
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_F1:
+                    show_debug = not show_debug
+                elif event.key == pygame.K_p:
+                    if state == "playing":
+                        state = "paused"
+                    elif state == "paused":
+                        state = "playing"
+                elif event.key == pygame.K_ESCAPE:
+                    if state == "paused":
+                        state = "playing"
+                    else:
+                        result = "relocks_the_menu" if state == "lost" else "menu"
+                        running = False
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if state == "playing" and pause_button.collidepoint(event.pos):
+                    state = "paused"
+                elif state == "paused":
+                    if resumeza_pause_button.collidepoint(event.pos):
+                        state = "playing"
+                    elif menu_button.collidepoint(event.pos):
+                        result = "menu"
+                        running = False
+                elif state in ("won", "lost"):
+                    
                 
-
