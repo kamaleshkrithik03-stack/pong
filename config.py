@@ -15,3 +15,4 @@ button_hover_over = (46, 175, 98)
 button_menu = (33, 78, 120)
 gold_accent = (255, 190, 11)
 win_score = 10
+black_bg = (0, 0, 0)
