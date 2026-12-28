@@ -161,4 +161,6 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
         pygame.draw.rect(screen, (255, 80, 160), marquee_rectangle, 3, border_radius=10)
         marquee_text = title_font.render("Level2: arcade style", True, (255, 240, 120))
         screen.blit(marquee_text, (marquee_rectangle.centerx - marquee_text.get_width() // 2, marquee_rectangle.centery - marquee_text.get_height() // 2))
-        
+
+        #ok onto za arcade playfield
+        pygame.draw.rect(screen, (10, 12, 18), court_rectangle.inflate(16, 16))
