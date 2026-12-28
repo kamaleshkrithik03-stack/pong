@@ -165,4 +165,4 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
         #ok onto za arcade playfield
         pygame.draw.rect(screen, (10, 12, 18), court_rectangle.inflate(16, 16), border_radius=14)
         pygame.draw.rect(screen, config.black_bg, court_rectangle, border_radius=8)
-        pygame.draw.rect(screen, config.white)
+        pygame.draw.rect(screen, config.whit)

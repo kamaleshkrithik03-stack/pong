@@ -16,3 +16,6 @@ button_menu = (33, 78, 120)
 gold_accent = (255, 190, 11)
 win_score = 10
 black_bg = (0, 0, 0)
+white_of_crt = (240, 244, 248)
+dim_screen = (150, 160, 170)
+
