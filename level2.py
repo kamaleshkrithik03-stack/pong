@@ -101,5 +101,36 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
                         result = "menu"
                         running = False
                 elif state in ("won", "lost"):
-                    
+                    if menu_button.collidepoint(event.pos):
+                        result = "relock_za_menu" if state == "lost" else "menu"
+                        running = False
+        if state == "playing":
+            keys = pygame.key.get_pressed()
+            if keys[pygame.K_w] or keys[pygame.K_UP]:
+                player_paddle.y -= 8 
+            if keys[pygame.K_s] or keys[pygame.K_DOWN]:
+                player_paddle.y += 8
+            play_bounds = court_rectangle.inflate(-12, -12)
+            player_paddle.clamp_ip(play_bounds)
+
+            bot_frame += 1
+            if ball_vx > 0 and bot_frame % 7 !=  0:
+                target_y = ball.centery + int(ball_vy * 2.0)
+                if bot_paddle.centery < target_y - 10:
+                    bot_paddle.y += int(bot_speed)
+                elif bot_paddle.centery > target_y + 10:
+                    bot_paddle.y -= int(bot_speed)
+            else:
+                if bot_paddle.centery < court_rectangle.centery - 12:
+                    bot_paddle.y += 2
+                elif bot_paddle.centery > court_rectangle.centery + 12:
+                    bot_paddle.y -= 2
+            bot_paddle.clamp_ip(play_bounds)
+            ball.x += int(ball_vx)
+            ball.y += int(ball_vy)
+            if ball.top <= court_rectangle.y + 6:
+                ball.top = court_rectangle.top + 6
+                ball_vy = abs(ball_vy)
+            elif ball.bottom >= court_rectangle.bottom - 6:
+                
                 
