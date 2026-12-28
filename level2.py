@@ -132,5 +132,33 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
                 ball.top = court_rectangle.top + 6
                 ball_vy = abs(ball_vy)
             elif ball.bottom >= court_rectangle.bottom - 6:
-                
-                
+                ball.bottom = court_rectangle.bottom - 6
+                ball_vy = -abs(ball_vy)
+            if ball.colliderect(player_paddle) and ball_vx < 0:
+                offset = (ball.centery - player_paddle.centery) / max(1, paddle_height / 2)
+                speed = min(11.5, abs(ball_vx) * 1.05)
+                ball_vx = speed
+                ball_vy = max(-6.5, min(6.5, offset * 5.8))
+            if ball.colliderect(bot_paddle) and ball_vx > 0:
+                offset = (ball.centery - bot_paddle.centery) / max(1, paddle_height / 2)#thought i should havew learned by niow to pput a /2 after paddle_height but nope
+                speed = min(11.5, abs(ball_vx) * 1.05)
+                ball_vx = speed
+                ball_vy = max(-6.5,  min(6.5, offset * 5.8))
+            if ball.left <= court_rectangle.left + 4:
+                score_right += 1
+                _reset_ball(1) #ahhhh i had to use ai ob tis one i forgot that i had and _ 
+            elif ball.right >= court_rectangle.right - 4:
+                score_left += 1
+                _reset_ball(1)
+            if score_left >= win_score:
+                state = "won"
+            elif score_right >= win_score:
+                state = "lost"
+        screen.fill((14, 16, 26))
+        pygame.draw.rect(screen, (34, 38, 56), cabinet_rectangle, border_radius=20)
+        pygame.draw.rect(screen, (0, 230, 255), cabinet_rectangle, 4, border_radius=20)
+        pygame.draw.rect(screen, (25, 16, 45), marquee_rectangle, border_radius=10)
+        pygame.draw.rect(screen, (255, 80, 160), marquee_rectangle, 3, border_radius=10)
+        marquee_text = title_font.render("Level2: arcade style", True, (255, 240, 120))
+        screen.blit(marquee_text, (marquee_rectangle.centerx - marquee_text.get_width() // 2, marquee_rectangle.centery - marquee_text.get_height() // 2))
+        
