@@ -183,5 +183,12 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
         screen.blit(player_surface, (court_rectangle.centerx + 90 - player_surface.get_width() // 2, court_rectangle.top + 18))
         pygame.draw.rect(screen, (24, 27, 40), deck_rectangle, border_radius=20)
         pygame.draw.rect(screen, (95, 100, 145), deck_rectangle, 2, border_radius=20)
+        joy_center = (deck_rectangle.left + 80, deck_rectangle.centery)
+        pygame.draw.circle(screen, (60, 66, 80), joy_center, 22)
+        pygame.draw.circle(screen, (220, 45, 65), (joy_center[0], joy_center[1] - 5), 12)
+
+        draw_buttons(pause_button, "pause za game", config.button_menu)
+        hint = small_font.render("w/s or up or down arrow|f1: for hoitboxes|esc too menu", True, (195, 210, 240))#dunno why i call it hint
+        screen.blit(hint, (deck_rectangle.left + 130, deck_rectangle.top + 40))
         
                 
