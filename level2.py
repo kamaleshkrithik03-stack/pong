@@ -165,4 +165,13 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
         #ok onto za arcade playfield
         pygame.draw.rect(screen, (10, 12, 18), court_rectangle.inflate(16, 16), border_radius=14)
         pygame.draw.rect(screen, config.black_bg, court_rectangle, border_radius=8)
-        pygame.draw.rect(screen, config.whit)
+        pygame.draw.rect(screen, config.white_of_crt, court_rectangle, 3, border_radius=8)
+
+        for y in range(court_rectangle.top + 12, court_rectangle.bottom - 12, 22):
+            pygame.draw.rect(screen, config.dim_screen, (court_rectangle.centerx - 3, y, 6, 12))
+        pygame.draw.rect(screen, config.white_of_crt, player_paddle)
+        pygame.draw.rect(screen, config.white_of_crt, bot_paddle)
+        pygame.draw.rect(screen, config.white_of_crt, ball)
+        if show_debug:
+            pygame.draw.rect(screen, (0, 255, 160), player_paddle, 1)
+            
