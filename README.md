@@ -12,3 +12,6 @@ so same as bot mode but each one assigns to a different side :)
 
 ## How to run
 Unzip from the release and run the executable tho u have to go into the folders ! 
+
+##protip
+The bot may be tooo hard to beat but protip for level 1 : lose to the bot to win 
