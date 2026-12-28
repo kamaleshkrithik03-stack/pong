@@ -174,4 +174,14 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
         pygame.draw.rect(screen, config.white_of_crt, ball)
         if show_debug:
             pygame.draw.rect(screen, (0, 255, 160), player_paddle, 1)
-            
+            pygame.draw.rect(screen, (0, 255, 160), bot_paddle, 1)
+            pygame.draw.rect(screen, (0, 255, 160), ball, 1)
+        _draw_scanlinesd(screen, court_rectangle)
+        player_surface = score_font.render(f"{score_left}", True, config.white_of_crt)
+        bot_surface = score_font.render(f"{score_right}", True, config.white_of_crt)
+        screen.blit(player_surface, (court_rectangle.centerx - 90 - player_surface.get_width() // 2, court_rectangle.top + 18))
+        screen.blit(player_surface, (court_rectangle.centerx + 90 - player_surface.get_width() // 2, court_rectangle.top + 18))
+        pygame.draw.rect(screen, (24, 27, 40), deck_rectangle, border_radius=20)
+        pygame.draw.rect(screen, (95, 100, 145), deck_rectangle, 2, border_radius=20)
+        
+                
