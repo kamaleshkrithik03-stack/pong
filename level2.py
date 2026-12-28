@@ -15,7 +15,7 @@ def _build_the_cabinet_ofmachine(screen_w, screen_h):
     cabinet_rectangle = pygame.Rect(cabinet_x, cabinet_y, cabinet_w, cabinet_h)
     marquee_rectangle = pygame.Rect(cabinet_x + 28, cabinet_y + 18, cabinet_w - 56, 58)
     screen_pad_x = 46
-    screen_top = marquee_rectangle + 18
+    screen_top = marquee_rectangle.bottom + 18
     screen_h_play = int(cabinet_h * 0.56)
     screen_rectangle = pygame.Rect(cabinet_x + screen_pad_x, screen_top, cabinet_w - screen_pad_x * 2, screen_h_play)
     deck_rectangle = pygame.Rect(cabinet_x + 20, screen_rectangle.bottom + 16, cabinet_w - 40, max(64, cabinet_y + cabinet_h - (screen_rectangle.bottom + 32)))
@@ -31,13 +31,13 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
     previous_size = screen.get_size()
     screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
     sw, sh = screen.get_size()
-    cabinet_rectangle, marquee_rectangle, court_rectangle, deck_rectangle = _build_the_cabinet_ofmachine
+    cabinet_rectangle, marquee_rectangle, court_rectangle, deck_rectangle = _build_the_cabinet_ofmachine(sw, sh)
     title_font = pygame.font.SysFont("Arial", max(26, sh // 28), bold=True) #consolas looks weirdd to me so is orbitron ill stick to arial
     score_font = pygame.font.SysFont("arial", max(20, sh // 36), bold=True)
     small_font = pygame.font.SysFont("arial", 16)
     button_font = pygame.font.SysFont("arial", 18, bold=True)
     paddle_width = max(12, config.paddle_width)
-    paddle_height = max(72, int(court_rectangle.height))
+    paddle_height = max(72, int(court_rectangle.height * 0.22))
     ball_diameter = max(14, config.ball_diameter)
     border_inset = 18
 
@@ -52,7 +52,7 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
     bot_speed = 5.2 #it takes me so long to plan what variables i need tho that problem is not on level2 as i have done it in main.py
     bot_frame = 0
     state = "playing"
-    pause_button = pygame.Rect(court_rectangle.centerx - 65, deck_rectangle.top + 10, 130, 40) #i was thinking of a retry button byt that would be cheatiing
+    pause_button = pygame.Rect(court_rectangle.centerx - 85, deck_rectangle.top + 10, 170, 40) #i was thinking of a retry button byt that would be cheatiing
     menu_button = pygame.Rect(sw // 2 - 155, sh // 2 + 65, 310, 58)
     resumeza_pause_button = pygame.Rect(sw // 2 - 155, sh // 2 - 5, 310, 58)#i give weird names to my variables so NO JUDGING
     def _reset_ball(direction):
@@ -102,7 +102,7 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
                         running = False
                 elif state in ("won", "lost"):
                     if menu_button.collidepoint(event.pos):
-                        result = "relock_za_menu" if state == "lost" else "menu"
+                        result = "relocks_the_menu" if state == "lost" else "menu"
                         running = False
         if state == "playing":
             keys = pygame.key.get_pressed()
@@ -135,21 +135,23 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
                 ball.bottom = court_rectangle.bottom - 6
                 ball_vy = -abs(ball_vy)
             if ball.colliderect(player_paddle) and ball_vx < 0:
+                ball.left = player_paddle.right
                 offset = (ball.centery - player_paddle.centery) / max(1, paddle_height / 2)
                 speed = min(11.5, abs(ball_vx) * 1.05)
                 ball_vx = speed
                 ball_vy = max(-6.5, min(6.5, offset * 5.8))
             if ball.colliderect(bot_paddle) and ball_vx > 0:
+                ball.right = bot_paddle.left
                 offset = (ball.centery - bot_paddle.centery) / max(1, paddle_height / 2)#thought i should havew learned by niow to pput a /2 after paddle_height but nope
                 speed = min(11.5, abs(ball_vx) * 1.05)
-                ball_vx = speed
+                ball_vx = -speed
                 ball_vy = max(-6.5,  min(6.5, offset * 5.8))
             if ball.left <= court_rectangle.left + 4:
                 score_right += 1
                 _reset_ball(1) #ahhhh i had to use ai ob tis one i forgot that i had and _ 
             elif ball.right >= court_rectangle.right - 4:
                 score_left += 1
-                _reset_ball(1)
+                _reset_ball(-1)
             if score_left >= win_score:
                 state = "won"
             elif score_right >= win_score:
@@ -180,15 +182,39 @@ def run_level_2(screen, clock, hud_font, normal_font, show_debug=False):
         player_surface = score_font.render(f"{score_left}", True, config.white_of_crt)
         bot_surface = score_font.render(f"{score_right}", True, config.white_of_crt)
         screen.blit(player_surface, (court_rectangle.centerx - 90 - player_surface.get_width() // 2, court_rectangle.top + 18))
-        screen.blit(player_surface, (court_rectangle.centerx + 90 - player_surface.get_width() // 2, court_rectangle.top + 18))
+        screen.blit(bot_surface, (court_rectangle.centerx + 90 - bot_surface.get_width() // 2, court_rectangle.top + 18))
         pygame.draw.rect(screen, (24, 27, 40), deck_rectangle, border_radius=20)
         pygame.draw.rect(screen, (95, 100, 145), deck_rectangle, 2, border_radius=20)
-        joy_center = (deck_rectangle.left + 80, deck_rectangle.centery)
+        joy_center = (deck_rectangle.left + 52, deck_rectangle.centery)
         pygame.draw.circle(screen, (60, 66, 80), joy_center, 22)
         pygame.draw.circle(screen, (220, 45, 65), (joy_center[0], joy_center[1] - 5), 12)
 
         draw_buttons(pause_button, "pause za game", config.button_menu)
-        hint = small_font.render("w/s or up or down arrow|f1: for hoitboxes|esc too menu", True, (195, 210, 240))#dunno why i call it hint
-        screen.blit(hint, (deck_rectangle.left + 130, deck_rectangle.top + 40))
-        
-                
+        hint = small_font.render("w/s or up/down | f1: hitboxes | p: pause | esc: menu", True, (195, 210, 240))#dunno why i call it hint
+        screen.blit(hint, (deck_rectangle.centerx - hint.get_width() // 2, deck_rectangle.bottom - hint.get_height() - 12))
+        if state == "paused":
+            overlay  = pygame.Surface((sw, sh), pygame.SRCALPHA)
+            overlay.fill((0, 0, 0, 175))
+            screen.blit(overlay, (0, 0))
+            player_banner = title_font.render("paused", True, config.white_of_crt)
+            screen.blit(player_banner, (sw // 2 - player_banner.get_width() // 2, sh // 2 - 90))
+            draw_buttons(resumeza_pause_button, "Resume", config.button_unlocked_colour)
+            draw_buttons(menu_button, "back too menu", config.button_menu)
+        elif state in ("won", "lost"):
+            overlay = pygame.Surface((sw, sh), pygame.SRCALPHA)
+            overlay.fill((0, 0, 0, 175))
+            screen.blit(overlay, (0, 0))
+            end_title = "you won level 2!" if state == "won" else "you lost!"
+            end_color = (120, 255, 160) if state == "won" else (255, 100, 120)
+            banner = title_font.render(end_title, True, end_color)
+            final_score = score_font.render(f"Final score: {score_left} - {score_right}", True, config.white_of_crt)
+            screen.blit(banner, (sw // 2 - banner.get_width() // 2, sh // 2 - 90))
+            screen.blit(final_score, (sw // 2 - final_score.get_width() // 2, sh // 2 - 20))
+            draw_buttons(menu_button, "back too menu", config.button_menu)
+
+        pygame.display.flip()
+        clock.tick(60)
+
+    if result != "quit":
+        pygame.display.set_mode(previous_size, previous_flags)
+    return result

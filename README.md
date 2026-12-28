@@ -4,3 +4,5 @@ this is a pong inspired table tennis version(table tennis being the theme lol) a
 ## How to play
 [W,S] or [up and down arrows]\
 for bot mode:\
+Both W/S can be used or UP AND DOWN arrows\
+for multiplayer:

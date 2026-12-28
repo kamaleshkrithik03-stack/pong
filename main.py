@@ -41,7 +41,7 @@ score_right = 0
 ball_velocity_x = 5.0
 ball_velocity_y = 3.0 #remember we have to float the velocity kids
 
-win_score = config.win_score
+win_score = 1
 def reset_ball(direction):
     global ball_velocity_x, ball_velocity_y
     ball.center = (config.width // 2, config.height // 2)
