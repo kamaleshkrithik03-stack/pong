@@ -6,3 +6,9 @@ this is a pong inspired table tennis version(table tennis being the theme lol) a
 for bot mode:\
 Both W/S can be used or UP AND DOWN arrows\
 for multiplayer:
+[W, S] and [UP, DOWN]\
+so same as bot mode but each one assigns to a different side :)
+
+
+## How to run
+Unzip from the release and run the executable tho u have to go into the folders ! 
