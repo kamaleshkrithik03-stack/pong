@@ -8,6 +8,7 @@ Both W/S can be used or UP AND DOWN arrows\
 for multiplayer:
 [W, S] and [UP, DOWN]\
 so same as bot mode but each one assigns to a different side :)
+F1 for the hitbboxes btw
 
 
 ## How to run
